@@ -7,6 +7,8 @@
   <link rel="icon" href="assets/lanqi32.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
+  <script defer src="assets/hanzi/strokes.js"></script>
+  <script defer src="sync.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -49,7 +51,10 @@
         <div class="drawer-content"><div id="links"></div></div>
       </div>
     </section>
+    <div id="greeting" class="glass" hidden>欢迎回来</div>
   </main>
+
+  <div id="greeting-stage" aria-hidden="true"></div>
 
   <dialog id="panel" aria-labelledby="panel-title">
     <div class="dialog-heading">
@@ -61,6 +66,7 @@
       <button data-tab="background">壁纸</button>
       <button data-tab="searching">搜索</button>
       <button data-tab="groups">分类</button>
+      <button data-tab="sync">同步</button>
     </nav>
     <div id="panel-content">
       <section id="appearance">
@@ -100,6 +106,20 @@
       <section id="groups" hidden>
         <div id="group-list" class="surface"></div>
         <button id="add-group" class="secondary" data-icon="plus">添加分类</button>
+      </section>
+      <section id="sync" hidden>
+        <div class="surface">
+          <label class="row">启用跨设备同步<input type="checkbox" role="switch" id="sync-enabled"></label>
+          <div class="row sync-state-row"><span>同步状态</span><span id="sync-state"></span></div>
+          <div class="row sync-state-row"><span>设备</span><span id="sync-device"></span></div>
+        </div>
+        <div class="sync-actions">
+          <button id="sync-now" class="secondary">立即同步本机配置</button>
+          <button id="sync-pull" class="secondary">从云端覆盖本机</button>
+        </div>
+        <h2>同步范围</h2>
+        <p>颜色模式、时钟、搜索引擎、分类、快捷方式、壁纸选择与滤镜参数会随配置同步。上传的自定义壁纸体积较大，仍只保存在本机。</p>
+        <p>同步通过 Edge 自身的账号同步通道完成，扩展不发起网络请求、不上传数据到任何服务器。需在多台设备登录同一 Edge 账号并开启扩展同步；未登录时配置仅保存在本机。</p>
       </section>
       <section id="all-links" hidden>
         <div class="row">

@@ -30,6 +30,7 @@ jobs:
           fi
           node --check extension/app.js
           node --check extension/data.js
+          node --check extension/sync.js
 
       - name: Package the extension with manifest.json at the root
         run: |
@@ -45,7 +46,7 @@ jobs:
                   manifest["chrome_url_overrides"]["newtab"],
                   *manifest["icons"].values(),
                   "_locales/" + manifest["default_locale"] + "/messages.json",
-                  "style.css", "data.js", "app.js", "NOTICE.md", "LICENSE"
+                  "style.css", "data.js", "sync.js", "app.js", "NOTICE.md", "LICENSE"
               ]
               for name in required:
                   if not archive.getinfo(name).file_size:

@@ -73,12 +73,17 @@ function showStatus(message) {
   statusTimer = setTimeout(() => status.hidden = true, 3000);
 }
 
-function save() {
+function writeLocal() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state));
   } catch {
     showStatus('本地存储空间不足，未能保存更改');
   }
+}
+
+function save() {
+  writeLocal();
+  Sync.schedule(state);
 }
 
 window.addEventListener('storage', event => {
@@ -808,4 +813,178 @@ async function start() {
   await Promise.allSettled(ready);
 }
 
-start().finally(() => root.classList.remove('starting'));
+// ---- 跨设备同步（Edge 账号云通道，不发起网络请求） ----
+const syncSwitch = $('#sync-enabled');
+const syncState = $('#sync-state');
+const syncPull = $('#sync-pull');
+let pullConfirmTimer;
+
+function renderSyncStatus(text, level = '') {
+  syncState.textContent = text;
+  syncState.dataset.level = level;
+  syncSwitch.checked = Sync.enabled();
+  $('#sync-device').textContent = '本机标识 ' + Sync.deviceId.slice(0, 8);
+}
+
+function applyRemoteState(snap) {
+  const previousImage = state.imageVersion;
+  state = snap;
+  writeLocal();
+  render();
+  if (state.imageVersion !== previousImage || (state.wallpaper === 'custom' && !imageURL)) {
+    restoreImage().then(() => {
+      if (state.wallpaper === 'custom' && !imageURL) {
+        showStatus('自定义壁纸不参与同步，已回退为背景色');
+      }
+    });
+  }
+}
+
+syncSwitch.onchange = () => Sync.toggle(syncSwitch.checked)
+  .then(() => renderSyncStatus(Sync.status(), Sync.level()));
+$('#sync-now').onclick = () => Sync.syncNow()
+  .then(() => renderSyncStatus(Sync.status(), Sync.level()));
+syncPull.onclick = () => {
+  if (syncPull.dataset.confirm === '1') {
+    clearTimeout(pullConfirmTimer);
+    syncPull.dataset.confirm = '';
+    syncPull.textContent = '从云端覆盖本机';
+    Sync.pullNow().then(() => renderSyncStatus(Sync.status(), Sync.level()));
+  } else {
+    syncPull.dataset.confirm = '1';
+    syncPull.textContent = '再次点击确认覆盖';
+    pullConfirmTimer = setTimeout(() => {
+      syncPull.dataset.confirm = '';
+      syncPull.textContent = '从云端覆盖本机';
+    }, 4000);
+  }
+};
+
+/* ===== 欢迎回来 · 玻璃书写开屏动画 ===== */
+const GREETING_TEXT = '欢迎回来';
+const greetingTag = $('#greeting');
+const greetingStage = $('#greeting-stage');
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+function greetingPath(svgNS, d, cls) {
+  const p = document.createElementNS(svgNS, 'path');
+  p.setAttribute('d', d);
+  p.setAttribute('class', `gz-path ${cls}`);
+  return p;
+}
+
+async function playGreeting() {
+  // 减少动效、或缺少路径数据时，直接显示常驻问候标签。
+  if (reducedMotion.matches || !window.LANQI_HELLO) {
+    greetingTag.hidden = false;
+    requestAnimationFrame(() => greetingTag.classList.add('show'));
+    return;
+  }
+
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(SVGNS, 'svg');
+  svg.setAttribute('class', 'gz-word');
+  svg.setAttribute('viewBox', '150 180 700 570');
+
+  // 玻璃遮罩：与书写同步的中心线笔画，作为背景折射层的开窗。
+  const defs = document.createElementNS(SVGNS, 'defs');
+  const mask = document.createElementNS(SVGNS, 'mask');
+  mask.setAttribute('id', 'gz-glass-mask');
+  mask.setAttribute('maskUnits', 'userSpaceOnUse');
+  mask.setAttribute('x', '150'); mask.setAttribute('y', '180');
+  mask.setAttribute('width', '700'); mask.setAttribute('height', '570');
+  const maskPath = greetingPath(SVGNS, window.LANQI_HELLO, 'gz-maskpath');
+  mask.append(maskPath);
+  defs.append(mask);
+
+  // 亮边（rim）在玻璃体下方，露出约 2px 的高光轮廓。
+  const rim = greetingPath(SVGNS, window.LANQI_HELLO, 'gz-rim');
+
+  // 折射体：与页面壁纸对齐的背景副本，经模糊/扭曲/增亮后透过笔画遮罩显示。
+  const refract = document.createElementNS(SVGNS, 'filter');
+  refract.setAttribute('id', 'gz-refract');
+  refract.innerHTML =
+    '<feGaussianBlur stdDeviation="2.5" result="b"/>' +
+    '<feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="n"/>' +
+    '<feDisplacementMap in="b" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+    '<feColorMatrix in="d" type="saturate" values="1.6" result="s"/>' +
+    '<feComponentTransfer in="s">' +
+    '<feFuncR type="linear" slope="1.16" intercept="0.02"/>' +
+    '<feFuncG type="linear" slope="1.16" intercept="0.02"/>' +
+    '<feFuncB type="linear" slope="1.16" intercept="0.02"/>' +
+    '</feComponentTransfer>';
+  defs.append(refract);
+
+  const glassGroup = document.createElementNS(SVGNS, 'g');
+  glassGroup.setAttribute('mask', 'url(#gz-glass-mask)');
+
+  // 微弱白纱，给玻璃一点体积感。
+  const tint = greetingPath(SVGNS, window.LANQI_HELLO, 'gz-tint');
+
+  svg.append(defs, rim, glassGroup, tint);
+  greetingStage.append(svg);
+
+  // 等布局稳定后，按 cover 规则把壁纸副本对位到 SVG 坐标系。
+  await sleep(30);
+  const src = wallpaper.currentSrc || wallpaper.src;
+  const iw = wallpaper.naturalWidth, ih = wallpaper.naturalHeight;
+  if (src && iw && ih) {
+    const vw = innerWidth, vh = innerHeight;
+    const k = Math.max(vw / iw, vh / ih);
+    const ox = (vw - iw * k) / 2, oy = (vh - ih * k) / 2;
+    const r = svg.getBoundingClientRect();
+    const s = r.width / 700;
+    const align = document.createElementNS(SVGNS, 'g');
+    align.setAttribute('transform', `translate(${150 - r.left / s} ${180 - r.top / s}) scale(${1 / s})`);
+    const img = document.createElementNS(SVGNS, 'image');
+    img.setAttribute('href', src);
+    img.setAttribute('x', ox); img.setAttribute('y', oy);
+    img.setAttribute('width', iw * k); img.setAttribute('height', ih * k);
+    img.setAttribute('preserveAspectRatio', 'none');
+    img.setAttribute('filter', 'url(#gz-refract)');
+    align.append(img);
+    glassGroup.append(align);
+  }
+
+  const layers = [maskPath, rim, tint];
+  await sleep(30); // 等 SVG 入树渲染后再测量路径长度
+  const len = rim.getTotalLength();
+  layers.forEach(el => {
+    el.style.transition = 'none'; // 初始隐藏必须瞬时完成，不参与过渡
+    el.style.strokeDasharray = len;
+    el.style.strokeDashoffset = len;
+  });
+  svg.getBoundingClientRect(); // 强制样式落盘
+
+  greetingStage.classList.add('playing');
+  await sleep(150);
+
+  const DRAW_MS = 5200; // 放慢的 Apple 式 ease-in-out 单笔书写
+  requestAnimationFrame(() => {
+    layers.forEach(el => {
+      el.style.transition = '';
+      el.style.strokeDashoffset = 0;
+    });
+  });
+  await sleep(DRAW_MS);
+
+  // 写完：常驻标签淡入承接，舞台缩小上移淡出。
+  await sleep(700);
+  greetingTag.hidden = false;
+  requestAnimationFrame(() => greetingTag.classList.add('show'));
+  greetingStage.classList.add('settled');
+  await sleep(650);
+  greetingStage.classList.remove('playing', 'settled');
+  greetingStage.replaceChildren();
+}
+
+start().finally(() => {
+  root.classList.remove('starting');
+  renderSyncStatus(Sync.status() || '准备同步…');
+  Sync.init({
+    getState: () => state,
+    applyState: applyRemoteState,
+    onStatus: renderSyncStatus
+  });
+  playGreeting();
+});

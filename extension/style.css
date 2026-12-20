@@ -697,3 +697,80 @@ p { color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
   .digit-in { animation: none; }
   .digit-out { animation: none; display: none; }
 }
+
+/* ===== 欢迎回来 · 玻璃书写开屏动画 ===== */
+#greeting-stage {
+  position: fixed;
+  left: 50%;
+  top: 77%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14em;
+  width: min(88vw, 820px);
+  opacity: 0;
+}
+#greeting-stage.playing { opacity: 1; transition: opacity .35s ease-out; }
+#greeting-stage.settled {
+  transform: translate(-50%, -18%) scale(0.13);
+  opacity: 0;
+  transition: transform .6s cubic-bezier(.32,.72,.24,1), opacity .55s ease-in .08s;
+}
+.gz-word {
+  display: block;
+  width: min(44vw, 430px);
+  height: auto;
+  filter: drop-shadow(0 2px 10px rgba(13, 24, 59, 0.35));
+}
+.gz-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset 5200ms cubic-bezier(.45, .05, .35, 1);
+}
+/* liquid glass：亮边 + 背景折射体 + 微白纱 */
+.gz-maskpath { stroke: #fff; stroke-width: 22; }
+.gz-rim  { stroke: rgba(255, 255, 255, 0.6); stroke-width: 27; }
+.gz-tint { stroke: rgba(255, 255, 255, 0.1); stroke-width: 22; }
+.dark .gz-rim { stroke: rgba(255, 255, 255, 0.5); }
+
+/* 归位后的常驻问候胶囊 */
+#greeting {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: clamp(18px, 3dvh, 30px) auto 0;
+  padding: 8px 20px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: .12em;
+  background-color: var(--glass);
+  background-image: var(--sheen);
+  border: 1px solid var(--rim);
+  box-shadow: var(--edge), 0 4px 16px #10183117;
+  backdrop-filter: var(--blur-glass);
+  opacity: 0;
+  transform: translateY(8px);
+}
+#greeting.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .4s ease-out .12s, transform .4s cubic-bezier(.32,.72,.24,1) .12s;
+}
+@media (max-height: 670px) {
+  #greeting { margin-top: 14px; padding: 6px 16px; font-size: 14px; }
+}
+
+.sync-state-row { font-size: 13px; color: var(--muted); }
+#sync-state { text-align: right; max-width: 62%; overflow-wrap: anywhere; }
+#sync-state[data-level=ok] { color: var(--accent); }
+#sync-state[data-level=error] { color: var(--danger); }
+.sync-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.sync-actions button { flex: 1; min-width: 140px; }
+#sync h2 { margin-top: 18px; }
+#sync p { font-size: 13px; margin: 8px 2px 0; }

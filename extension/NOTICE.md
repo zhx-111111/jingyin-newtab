@@ -28,3 +28,14 @@ Copyright (C) 2026 MarSeventh
 ## 字体
 
 时钟优先使用系统圆体。离线备用字体为 [Nunito](https://github.com/googlefonts/nunito)，采用 SIL Open Font License 1.1，由 [Fontsource](https://fontsource.org/fonts/nunito) 提供拉丁字符可变字体文件。完整声明见 [assets/fonts/OFL.txt](assets/fonts/OFL.txt)。
+
+## 汉字笔顺
+
+"欢迎回来"四字的笔画中心线数据来自 [hanzi-writer-data](https://github.com/chanind/hanzi-writer)（MIT License），内联至 [assets/hanzi/strokes.js](assets/hanzi/strokes.js) 供离线书写动画使用。
+
+## hello 手写字形
+
+开屏 "hello" 连笔矢量路径参考 Michal Tynior 对 Apple hello 动画的复刻
+（https://thisdevbrain.com/apple-hello-animation/ ，项目 https://github.com/mtynior/AppleHello ），
+由其公开的 SwiftUI Shape 控制点转换为 SVG 路径，内联至 assets/hanzi/strokes.js。
+"hello" 手写风格的原始设计归 Apple 所有，此处为学习用途的近似复刻。

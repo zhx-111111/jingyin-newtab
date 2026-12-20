@@ -64,7 +64,7 @@ function defaultState() {
     theme: 'auto', clock: true, date: true, hour24: true, seconds: false,
     shortcuts: true, collapsed: false, newTab: false,
     wallpaper: 'dusk', color: '#465b80', dim: 8, blur: 0,
-    engine: 'google', engines: [], group: 'daily',
+    engine: 'baidu', engines: [], group: 'daily',
     groups: [
       { id: 'daily', name: '常用' }, { id: 'work', name: '工作' },
       { id: 'study', name: '学习' }, { id: 'fun', name: '娱乐' }

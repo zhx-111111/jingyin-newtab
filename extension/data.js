@@ -63,6 +63,8 @@ function defaultState() {
   return {
     theme: 'auto', clock: true, date: true, hour24: true, seconds: false,
     shortcuts: true, collapsed: false, newTab: false,
+    greetingText: '欢迎回来', weather: true,
+    weatherCity: '', weatherLat: null, weatherLon: null,
     wallpaper: 'dusk', color: '#465b80', dim: 8, blur: 0,
     engine: 'baidu', engines: [], group: 'daily',
     groups: [

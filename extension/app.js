@@ -8,6 +8,13 @@ const editor = $('#editor');
 const query = $('#query');
 const menu = $('#engines');
 const wallpaper = $('#wallpaper img');
+const weatherEl = $('#weather');
+const weatherIcon = $('#weather-icon');
+const weatherTemp = $('#weather-temp');
+const weatherDesc = $('#weather-desc');
+const weatherCity = $('#weather-city');
+const greetingTextInput = $('#greeting-text');
+const weatherCityInput = $('#weather-city');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 // Preserve the original storage names for users updating an unpacked installation.
 const storageKey = 'luma-v1';
@@ -188,7 +195,10 @@ function syncClock(animate = false) {
   clockTimer = setTimeout(() => syncClock(true), interval - now.getTime() % interval);
 }
 
-document.addEventListener('visibilitychange', () => syncClock());
+document.addEventListener('visibilitychange', () => {
+  syncClock();
+  if (!document.hidden) loadWeather();
+});
 window.addEventListener('pageshow', () => syncClock());
 reducedMotion.addEventListener('change', () => syncClock());
 
@@ -197,8 +207,39 @@ document.querySelectorAll('[data-key]').forEach(input => {
     state[input.dataset.key] = input.checked;
     save();
     render();
+    if (input.dataset.key === 'weather') loadWeather();
   };
 });
+
+// 问候语与天气城市设置
+greetingTextInput.onchange = () => {
+  state.greetingText = greetingTextInput.value.trim() || '欢迎回来';
+  save();
+  render();
+};
+
+weatherCityInput.onchange = async () => {
+  const name = weatherCityInput.value.trim();
+  if (!name) {
+    state.weatherCity = '';
+    state.weatherLat = null;
+    state.weatherLon = null;
+    save();
+    render();
+    loadWeather();
+    return;
+  }
+  try {
+    const hit = await geocodeCity(name);
+    if (!hit) { showStatus('未找到该城市，可更换名称'); return; }
+    state.weatherCity = hit.name;
+    state.weatherLat = hit.lat;
+    state.weatherLon = hit.lon;
+    save();
+    render();
+    loadWeather();
+  } catch { showStatus('天气城市定位失败，请稍后再试'); }
+};
 
 function logo(item) {
   const mark = element('span', 'mark');
@@ -780,9 +821,93 @@ document.querySelectorAll('[data-tab]').forEach(button => {
   button.onclick = () => openPanel(button.dataset.tab);
 });
 
+/* ===== 天气（Open-Meteo 公共接口，无需密钥） ===== */
+const WEATHER_CODES = {
+  0: ['☀️', '晴'], 1: ['🌤️', '少云'], 2: ['⛅', '多云'], 3: ['☁️', '阴'],
+  45: ['🌫️', '雾'], 48: ['🌫️', '冻雾'],
+  51: ['🌦️', '毛毛雨'], 53: ['🌦️', '毛毛雨'], 55: ['🌦️', '浓毛毛雨'],
+  56: ['🌧️', '冻雨'], 57: ['🌧️', '冻雨'],
+  61: ['🌧️', '小雨'], 63: ['🌧️', '中雨'], 65: ['🌧️', '大雨'],
+  66: ['🌧️', '冻雨'], 67: ['🌧️', '强冻雨'],
+  71: ['🌨️', '小雪'], 73: ['🌨️', '中雪'], 75: ['🌨️', '大雪'], 77: ['🌨️', '雪粒'],
+  80: ['🌦️', '阵雨'], 81: ['🌧️', '强阵雨'], 82: ['⛈️', '暴雨'],
+  85: ['🌨️', '阵雪'], 86: ['🌨️', '强阵雪'],
+  95: ['⛈️', '雷暴'], 96: ['⛈️', '雷暴伴雹'], 99: ['⛈️', '强雷暴伴雹']
+};
+let weatherTimer;
+
+function weatherMeta(code) {
+  return WEATHER_CODES[code] || ['🌡️', ''];
+}
+
+async function geocodeCity(name) {
+  const url = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
+    encodeURIComponent(name) + '&count=1&language=zh&format=json';
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('geocode failed');
+  const data = await res.json();
+  const hit = data.results?.[0];
+  if (!hit) return null;
+  return { name: hit.name, lat: hit.latitude, lon: hit.longitude };
+}
+
+async function fetchWeather(lat, lon) {
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+    '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto';
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('weather failed');
+  const data = await res.json();
+  return data.current;
+}
+
+function renderWeatherDisplay(cur) {
+  if (!cur) return;
+  const [icon, desc] = weatherMeta(cur.weather_code);
+  weatherIcon.textContent = icon;
+  weatherTemp.textContent = Math.round(cur.temperature_2m) + '°';
+  weatherDesc.textContent = desc;
+  weatherCity.textContent = state.weatherCity || '';
+  weatherEl.hidden = false;
+}
+
+async function loadWeather() {
+  clearTimeout(weatherTimer);
+  if (!state.weather) { weatherEl.hidden = true; return; }
+  try {
+    if (state.weatherLat != null && state.weatherLon != null) {
+      renderWeatherDisplay(await fetchWeather(state.weatherLat, state.weatherLon));
+    } else if (state.weatherCity && state.weatherCity.trim()) {
+      const hit = await geocodeCity(state.weatherCity.trim());
+      if (hit) {
+        state.weatherCity = hit.name;
+        state.weatherLat = hit.lat;
+        state.weatherLon = hit.lon;
+        writeLocal();
+        renderWeatherDisplay(await fetchWeather(hit.lat, hit.lon));
+      } else { showStatus('未找到该城市，可在设置中更换'); }
+    } else if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(async pos => {
+        state.weatherLat = pos.coords.latitude;
+        state.weatherLon = pos.coords.longitude;
+        writeLocal();
+        renderWeatherDisplay(await fetchWeather(state.weatherLat, state.weatherLon));
+      }, () => { weatherEl.hidden = true; }, { timeout: 8000, maximumAge: 600000 });
+    }
+  } catch {
+    weatherEl.hidden = true;
+  }
+  weatherTimer = setTimeout(loadWeather, 20 * 60 * 1000);
+}
+
+function renderGreeting() {
+  greetingTag.textContent = state.greetingText || '欢迎回来';
+}
+
 function render() {
   // Older profiles used a single switch for both time and date.
   state.date ??= state.clock;
+  state.greetingText = state.greetingText ?? '欢迎回来';
+  state.weather = state.weather !== false;
   renderTheme();
   renderWallpaper();
   syncClock();
@@ -792,6 +917,10 @@ function render() {
   });
   $('[data-key="hour24"]').disabled = !state.clock;
   $('[data-key="seconds"]').disabled = !state.clock;
+  greetingTextInput.value = state.greetingText;
+  weatherCityInput.value = state.weatherCity || '';
+  weatherEl.hidden = !state.weather;
+  renderGreeting();
   renderEngines();
   renderLinks();
   renderGroups();
@@ -860,8 +989,7 @@ syncPull.onclick = () => {
   }
 };
 
-/* ===== 欢迎回来 · 玻璃书写开屏动画 ===== */
-const GREETING_TEXT = '欢迎回来';
+/* ===== hello · 玻璃书写开屏动画 ===== */
 const greetingTag = $('#greeting');
 const greetingStage = $('#greeting-stage');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -986,5 +1114,6 @@ start().finally(() => {
     applyState: applyRemoteState,
     onStatus: renderSyncStatus
   });
+  loadWeather();
   playGreeting();
 });

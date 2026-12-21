@@ -1,8 +1,9 @@
 'use strict';
 
 // Cross-device sync over the browser's own account sync channel.
-// chrome.storage.sync is an extension API, not a network request: the strict
-// CSP (connect-src 'none') stays untouched and no server of ours is involved.
+// chrome.storage.sync is an extension API, not a network request: preferences
+// are stored by the browser account sync service, and no server of ours holds
+// them. Weather data is fetched separately from the public Open-Meteo API.
 const Sync = (() => {
   const META = 'sync.meta';
   const PREFIX = 'sync.chunk.';

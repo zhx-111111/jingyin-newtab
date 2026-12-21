@@ -24,6 +24,12 @@
     <div id="clock">
       <time id="time"><span id="digits" aria-hidden="true"></span></time>
       <div id="date"></div>
+      <div id="weather" hidden>
+        <span id="weather-icon" aria-hidden="true"></span>
+        <span id="weather-temp"></span>
+        <span id="weather-desc"></span>
+        <span id="weather-city"></span>
+      </div>
     </div>
     <form id="search" role="search" autocomplete="off">
       <button type="button" id="picker" aria-label="切换搜索引擎" aria-expanded="false" aria-controls="engines"></button>
@@ -85,6 +91,12 @@
           <label class="row">显示快捷方式<input type="checkbox" role="switch" data-key="shortcuts"></label>
           <label class="row">在新标签页打开链接和搜索结果<input type="checkbox" role="switch" data-key="newTab"></label>
         </div>
+        <h2>问候与天气</h2>
+        <div class="surface">
+          <label class="row">显示天气<input type="checkbox" role="switch" data-key="weather"></label>
+          <label class="row"><span>问候语</span><input id="greeting-text" type="text" maxlength="20" placeholder="欢迎回来"></label>
+          <label class="row"><span>天气城市</span><input id="weather-city" type="text" placeholder="留空则自动定位"></label>
+        </div>
       </section>
       <section id="background" hidden>
         <div id="gallery"></div>
@@ -118,8 +130,8 @@
           <button id="sync-pull" class="secondary">从云端覆盖本机</button>
         </div>
         <h2>同步范围</h2>
-        <p>颜色模式、时钟、搜索引擎、分类、快捷方式、壁纸选择与滤镜参数会随配置同步。上传的自定义壁纸体积较大，仍只保存在本机。</p>
-        <p>同步通过 Edge 自身的账号同步通道完成，扩展不发起网络请求、不上传数据到任何服务器。需在多台设备登录同一 Edge 账号并开启扩展同步；未登录时配置仅保存在本机。</p>
+        <p>颜色模式、时钟、问候语、天气城市、搜索引擎、分类、快捷方式、壁纸选择与滤镜参数会随配置同步。上传的自定义壁纸体积较大，仍只保存在本机。</p>
+        <p>同步通过 Edge 自身的账号同步通道完成，扩展不把配置上传到自有服务器。天气数据按需从 Open-Meteo 公共接口获取；需在多台设备登录同一 Edge 账号并开启扩展同步，未登录时配置仅保存在本机。</p>
       </section>
       <section id="all-links" hidden>
         <div class="row">

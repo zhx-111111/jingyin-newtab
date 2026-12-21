@@ -92,7 +92,7 @@
 - 仓库内政策全文：`PRIVACY.md`，页面：`docs/privacy/index.html`
 - 推荐：为该仓库开启 GitHub Pages（来源 `main` 分支根目录），公开链接为：
   ```
-  https://zhx-111111.github.io/Lanqi/privacy/
+  https://zhx-111111.github.io/lanqi-newtab/privacy/
   ```
 - 若暂不开通 Pages，也可在上架时填写仓库隐私文件的公开地址（需保证无需登录即可访问）。
 
@@ -111,4 +111,4 @@
 - 现有截图来自上一版界面，**尚未展示天气行与可自定义问候语**；建议在已加载 1.3.0 的 Edge 中重新截取 1280×800 界面图替换 `store/screenshots/` 后再提交。
 - 确认仓库已公开（私有仓无法在商店公开分发；审核员需能访问源码与隐私政策时尤其如此）。
 - 第三方品牌标识（Google、必应、百度等）与 Unsplash 风景照片的权属见 `extension/NOTICE.md`，保留在包内。
-- 包内许可证为 GPL-3.0；如商店要求开源仓库链接，填写 `https://github.com/zhx-111111/Lanqi`。
+- 包内许可证为 GPL-3.0；如商店要求开源仓库链接，填写 `https://github.com/zhx-111111/lanqi-newtab`。

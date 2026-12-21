@@ -3,13 +3,13 @@
   <h1>岚栖 · 新标签页</h1>
   <p>给 Microsoft Edge 新标签页换上喜欢的壁纸，搭配玻璃时钟、搜索框和分组快捷方式。</p>
   <p>
-    <a href="https://github.com/zhx-111111/Lanqi/releases/latest/download/Lanqi-Edge.zip"><strong>下载最新版扩展</strong></a> ·
+    <a href="https://github.com/zhx-111111/lanqi-newtab/releases/latest/download/Lanqi-Edge.zip"><strong>下载最新版扩展</strong></a> ·
     <a href="#本地安装">安装方法</a> ·
-    <a href="https://zhx-111111.github.io/Lanqi/">产品介绍</a> ·
-    <a href="https://zhx-111111.github.io/Lanqi/privacy/">隐私政策</a> ·
-    <a href="https://github.com/zhx-111111/Lanqi/issues">问题反馈</a>
+    <a href="https://zhx-111111.github.io/lanqi-newtab/">产品介绍</a> ·
+    <a href="https://zhx-111111.github.io/lanqi-newtab/privacy/">隐私政策</a> ·
+    <a href="https://github.com/zhx-111111/lanqi-newtab/issues">问题反馈</a>
   </p>
-  <a href="https://zhx-111111.github.io/Lanqi/#demo">
+  <a href="https://zhx-111111.github.io/lanqi-newtab/#demo">
     <img src="preview/motion.webp" width="864" alt="岚栖演示，玻璃时钟逐位滚动、快捷方式收放与分组、搜索引擎切换和壁纸设置">
   </a>
 </div>
@@ -28,7 +28,7 @@
 
 ## 本地安装
 
-1. [下载 Lanqi-Edge.zip](https://github.com/zhx-111111/Lanqi/releases/latest/download/Lanqi-Edge.zip)，解压到准备长期保留的文件夹。
+1. [下载 Lanqi-Edge.zip](https://github.com/zhx-111111/lanqi-newtab/releases/latest/download/Lanqi-Edge.zip)，解压到准备长期保留的文件夹。
 2. 在 Edge 地址栏打开 `edge://extensions/`，启用「开发人员模式」。
 3. 点击「加载解压缩的扩展」，选择解压后直接包含 `manifest.json` 的文件夹。
 4. 打开新标签页。如 Edge 提示确认更改，选择保留。要在启动时显示岚栖，可在 Edge 启动设置中选择「打开新标签页」。

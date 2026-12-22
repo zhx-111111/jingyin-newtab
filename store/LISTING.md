@@ -69,6 +69,30 @@
 
 > 说明：扩展未声明主机权限。天气开启后仅向 Open-Meteo 公共接口请求实况天气；只有用户提交搜索、打开网址或点击快捷方式时，浏览器才会访问对应的第三方网站。
 
+### 7. 单个用途说明（Privacy → Single Purpose，评审用，简短）
+```
+替换 Edge 默认新标签页，提供玻璃时钟、本地实时天气、分组快捷方式、可换壁纸与搜索引擎的可自定义起始页。
+```
+
+### 8. 远程代码（Privacy → Are you using remote code?）
+- 选择：**No, I am not using remote code**（MV3，扩展不加载任何远程代码；天气仅向 Open-Meteo 公共接口请求数据）。
+
+### 9. 数据使用（Privacy → Data usage）
+- 不收集任何用户数据：不读取账号、不采集浏览历史、不上传壁纸；上传的自定义壁纸仅存本机。
+- 数据用途：仅在本机保存外观/快捷方式/搜索引擎等偏好；开启同步后由 Edge 账号通道写入 `chrome.storage.sync`。
+
+### 10. 网站 / 支持联系（Properties，可选，建议填）
+- 网站（Website）：`https://github.com/zhx-111111/lanqi-newtab`
+- 支持联系（Support contact）：`zhx20101229@163.com`
+
+### 11. 审核测试说明（Certification testing notes，可选）
+```
+扩展覆盖新标签页；首次打开显示 hello 开屏动画后归位。时钟可切 12/24 小时制；天气留空使用定位、可填城市；快捷方式可分组、排序、折叠；壁纸可在设置中更换或上传图片；搜索引擎可切换并添加自定义模板；设置→同步可开启跨设备同步。无账号登录、无广告、无跟踪代码。
+```
+
+### 12. 可用性（Availability）
+- 可见性：**Public**；市场：默认全部 241 个市场，保留「available in any future market」。
+
 ## 三、上架物料（位于 `store/`，已按 Edge 规格生成）
 
 | 物料 | 文件 | 规格 | 必需 |

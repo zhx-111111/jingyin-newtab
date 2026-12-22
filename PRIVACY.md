@@ -40,4 +40,4 @@
 
 ## 政策更新与联系
 
-如果数据处理方式发生变化，我们会更新本页和更新日期。如有隐私问题，请通过 [岚栖的 GitHub Issues](https://github.com/MarSeventh/Lanqi/issues) 联系开发者。请勿在公开反馈中附上私人网址、搜索记录或个人照片。
+如果数据处理方式发生变化，我们会更新本页和更新日期。如有隐私问题，请通过 [岚栖的 GitHub Issues](https://github.com/zhx-111111/lanqi-newtab/issues) 联系开发者。请勿在公开反馈中附上私人网址、搜索记录或个人照片。

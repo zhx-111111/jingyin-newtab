@@ -1,31 +1,19 @@
 #!/usr/bin/env python3
-"""生成 Microsoft Edge 加载项商店所需的物料：300 徽标、6 张截图、宣传磁贴。
+"""生成 Microsoft Edge 加载项商店所需的徽标与宣传磁贴。
 
-输入来自仓库 extension/ 与 docs/media/，输出到 store/ 目录。
+商店截图（store/screenshots/，1280×800）由运行中的扩展页面直接截取，
+不在本脚本内重新生成；若需更换，请在已加载 1.3.0 的浏览器中按实际界面截图。
 运行：python3 store/build_assets.py
 """
 import os
-import shutil
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(ROOT, "store")
-SCREEN = os.path.join(STORE, "screenshots")
 EXT = os.path.join(ROOT, "extension")
-MEDIA = os.path.join(ROOT, "docs", "media")
 
 FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 FONT_REG = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
-
-# (源截图, 输出文件名)
-SHOTS = [
-    ("light.jpg", "01-浅色主界面.jpg"),
-    ("dark.jpg", "02-深色银河.jpg"),
-    ("search.jpg", "03-搜索引擎切换.jpg"),
-    ("settings.jpg", "04-设置面板.jpg"),
-    ("wallpaper.jpg", "05-壁纸选择.jpg"),
-    ("work.jpg", "06-分类快捷方式.jpg"),
-]
 
 
 def cover(img: Image.Image, size) -> Image.Image:
@@ -40,20 +28,13 @@ def cover(img: Image.Image, size) -> Image.Image:
 
 
 def main():
-    os.makedirs(SCREEN, exist_ok=True)
+    os.makedirs(STORE, exist_ok=True)
 
     # 1) 商店徽标 300x300（源 128，LANCZOS 放大）
     logo = Image.open(os.path.join(EXT, "assets", "lanqi128.png")).convert("RGBA")
     logo.resize((300, 300), Image.LANCZOS).save(os.path.join(STORE, "logo-300.png"))
 
-    # 2) 六张截图（1280x800，JPEG q90）
-    for src, dst in SHOTS:
-        im = Image.open(os.path.join(MEDIA, src)).convert("RGB")
-        if im.size != (1280, 800):
-            im = cover(im, (1280, 800))
-        im.save(os.path.join(SCREEN, dst), quality=90)
-
-    # 3) 宣传磁贴
+    # 2) 宣传磁贴
     bg = Image.open(os.path.join(EXT, "assets", "wallpapers", "lake.webp")).convert("RGB")
 
     def fit_font(text, path, max_size, max_width, weight=1.0):

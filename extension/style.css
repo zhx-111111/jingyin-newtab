@@ -241,9 +241,9 @@ main {
 #weather[hidden] { display: none; }
 #weather-temp { font-weight: 600; }
 #weather-desc { opacity: .9; }
-#weather-city { opacity: .75; }
-#weather-city::before { content: ' · '; }
-#weather-city:empty::before { content: none; }
+#weather-city-label { opacity: .75; }
+#weather-city-label::before { content: ' · '; }
+#weather-city-label:empty::before { content: none; }
 @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
   #digits span > span, #time small, #date {
     color: white;

@@ -67,5 +67,5 @@ jobs:
           [产品介绍](https://zhx-111111.github.io/lanqi-newtab/) · [隐私政策](https://zhx-111111.github.io/lanqi-newtab/privacy/) · [反馈问题](https://github.com/zhx-111111/lanqi-newtab/issues)
           NOTES
           gh release create "$GITHUB_REF_NAME" Lanqi-Edge.zip \
-            --verify-tag --title "岚栖 · 新标签页 $GITHUB_REF_NAME" \
+            --verify-tag --title "鲸饮 · 新标签页 $GITHUB_REF_NAME" \
             --notes-file "$RUNNER_TEMP/notes.md" --generate-notes

@@ -34,13 +34,13 @@ jobs:
 
       - name: Package the extension with manifest.json at the root
         run: |
-          git archive --format=zip --output=Lanqi-Edge.zip HEAD:extension
-          unzip -tq Lanqi-Edge.zip
+          git archive --format=zip --output=Jingyin-Edge.zip HEAD:extension
+          unzip -tq Jingyin-Edge.zip
           python3 - <<'PY'
           import json
           from zipfile import ZipFile
 
-          with ZipFile("Lanqi-Edge.zip") as archive:
+          with ZipFile("Jingyin-Edge.zip") as archive:
               manifest = json.loads(archive.read("manifest.json"))
               required = [
                   manifest["chrome_url_overrides"]["newtab"],
@@ -52,20 +52,20 @@ jobs:
                   if not archive.getinfo(name).file_size:
                       raise ValueError(f"Empty file: {name}")
           PY
-          sha256sum Lanqi-Edge.zip >> "$GITHUB_STEP_SUMMARY"
+          sha256sum Jingyin-Edge.zip >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
-          请下载下方的 **Lanqi-Edge.zip**，解压到准备长期保留的位置。
+          请下载下方的 **Jingyin-Edge.zip**，解压到准备长期保留的位置。
           在 Edge 打开 `edge://extensions/`，启用「开发人员模式」，点击「加载解压缩的扩展」，选择直接包含 `manifest.json` 的文件夹。
 
           已经安装的用户可将 ZIP 内容覆盖到原扩展目录，在扩展管理页点击「重新加载」。
 
-          [产品介绍](https://zhx-111111.github.io/lanqi-newtab/) · [隐私政策](https://zhx-111111.github.io/lanqi-newtab/privacy/) · [反馈问题](https://github.com/zhx-111111/lanqi-newtab/issues)
+          [产品介绍](https://zhx-111111.github.io/jingyin-newtab/) · [隐私政策](https://zhx-111111.github.io/jingyin-newtab/privacy/) · [反馈问题](https://github.com/zhx-111111/jingyin-newtab/issues)
           NOTES
-          gh release create "$GITHUB_REF_NAME" Lanqi-Edge.zip \
+          gh release create "$GITHUB_REF_NAME" Jingyin-Edge.zip \
             --verify-tag --title "鲸饮 · 新标签页 $GITHUB_REF_NAME" \
             --notes-file "$RUNNER_TEMP/notes.md" --generate-notes

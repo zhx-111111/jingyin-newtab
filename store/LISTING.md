@@ -1,7 +1,7 @@
 # 鲸饮 · 新标签页 — Edge 加载项上架物料清单
 
 > 版本：1.3.0　清单语言：简体中文（`zh_CN`，与包内 `default_locale` 一致）
-> 上传包：`dist/Lanqi-Edge-1.3.0.zip`（`manifest.json` 在压缩包根目录，已通过完整性与回环校验）
+> 上传包：`dist/Jingyin-Edge-1.3.0.zip`（`manifest.json` 在压缩包根目录，已通过完整性与回环校验）
 
 ## 一、已在本地完成并校验的事项
 
@@ -82,7 +82,7 @@
 - 数据用途：仅在本机保存外观/快捷方式/搜索引擎等偏好；开启同步后由 Edge 账号通道写入 `chrome.storage.sync`。
 
 ### 10. 网站 / 支持联系（Properties，可选，建议填）
-- 网站（Website）：`https://github.com/zhx-111111/lanqi-newtab`
+- 网站（Website）：`https://github.com/zhx-111111/jingyin-newtab`
 - 支持联系（Support contact）：`zhx20101229@163.com`
 
 ### 11. 审核测试说明（Certification testing notes，可选）
@@ -116,7 +116,7 @@
 - 仓库内政策全文：`PRIVACY.md`，页面：`docs/privacy/index.html`
 - 推荐：为该仓库开启 GitHub Pages（来源 `main` 分支根目录），公开链接为：
   ```
-  https://zhx-111111.github.io/lanqi-newtab/privacy/
+  https://zhx-111111.github.io/jingyin-newtab/privacy/
   ```
 - 若暂不开通 Pages，也可在上架时填写仓库隐私文件的公开地址（需保证无需登录即可访问）。
 
@@ -124,7 +124,7 @@
 
 1. **注册开发者账号**：访问 [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/)，用微软账号登录，注册 Microsoft Edge 扩展开发者计划；按要求完成身份/开发者信息填写（个人或组织），如平台收取开发者费用需在此支付。
 2. **新建扩展项目**：在 Partner Center 选择「新增扩展」，填写产品名称。
-3. **上传程序包**：上传本仓库 `dist/Lanqi-Edge-1.3.0.zip`；系统自动读取清单中的名称、短描述、默认语言。
+3. **上传程序包**：上传本仓库 `dist/Jingyin-Edge-1.3.0.zip`；系统自动读取清单中的名称、短描述、默认语言。
 4. **填写商店一览**：按第二节粘贴详细描述、关键词，选择分类；上传第三节的徽标、截图与宣传磁贴；在隐私政策栏填写第四节链接。
 5. **权限与声明**：核对 `storage` 权限说明，确认同意 Edge 加载项策略与隐私条款。
 6. **提交审核**：保存草稿后提交，等待微软审核（通常数个工作日）；审核结果与驳回原因会在 Partner Center 通知。
@@ -135,4 +135,4 @@
 - 现有截图来自上一版界面，**尚未展示天气行与可自定义问候语**；建议在已加载 1.3.0 的 Edge 中重新截取 1280×800 界面图替换 `store/screenshots/` 后再提交。
 - 确认仓库已公开（私有仓无法在商店公开分发；审核员需能访问源码与隐私政策时尤其如此）。
 - 第三方品牌标识（Google、必应、百度等）与 Unsplash 风景照片的权属见 `extension/NOTICE.md`，保留在包内。
-- 包内许可证为 GPL-3.0；如商店要求开源仓库链接，填写 `https://github.com/zhx-111111/lanqi-newtab`。
+- 包内许可证为 GPL-3.0；如商店要求开源仓库链接，填写 `https://github.com/zhx-111111/jingyin-newtab`。

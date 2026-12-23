@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成鲸饮主题应用图标（16/32/48/128）。输出到 extension/assets。"""
+"""生成鲸饮主题应用图标（16/32/48/128）：整鲸 + 水滴气泡。输出到 extension/assets。"""
 import os
 import cairosvg
 
@@ -16,14 +16,15 @@ SVG = """
  </defs>
  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#bg)"/>
  <g clip-path="url(#r)">
-  <path d="M92 68 C100 62 108 58 115 57 C111 64 108 69 104 73 C108 77 111 82 115 89 C108 88 100 84 92 80 Z" fill="#bcd2f2"/>
-  <path d="M24 71 C24 59 36 52 52 52 C70 52 86 58 93 66 L93 79 C86 87 68 91 50 90 C34 89 24 82 24 71 Z" fill="#f2f7ff"/>
-  <path d="M34 84 C46 89 66 89 80 85 C72 80 52 79 38 80 Z" fill="#dfeafd"/>
-  <path d="M48 84 C54 88 60 90 64 90 C58 92 50 91 45 87 Z" fill="#bcd2f2"/>
-  <path d="M56 52 L60 45 L70 48 L64 55 Z" fill="#bcd2f2"/>
-  <circle cx="37" cy="70" r="3" fill="#2b3a63"/>
-  <path d="M28 79 C33 81 38 81 42 80" stroke="#2b3a63" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  <g fill="#dbeafe"><circle cx="33" cy="44" r="2.4"/><circle cx="40" cy="42" r="2"/><circle cx="26" cy="42" r="2"/></g>
+  <circle cx="96" cy="38" r="18" fill="#ffffff" opacity="0.08"/>
+  <circle cx="30" cy="92" r="12" fill="#ffffff" opacity="0.07"/>
+  <circle cx="96" cy="98" r="16" fill="#ffffff" opacity="0.07"/>
+  <path d="M98 40 C107 46 107 62 99 72 C91 82 75 87 61 85 C47 83 37 77 33 68 C29 61 28 55 30 49 C26 47 24 43 26 39 C32 43 36 49 37 54 C34 50 33 45 34 41 C40 45 42 51 42 56 C48 49 60 45 72 44 C84 43 92 36 98 40 Z" fill="#f4f8ff"/>
+  <path d="M52 80 C64 87 82 87 92 80 C82 74 64 74 54 76 Z" fill="#dfeafd"/>
+  <path d="M64 84 C68 90 72 94 74 94 C68 96 60 94 58 88 Z" fill="#e8f0ff"/>
+  <circle cx="92" cy="54" r="3" fill="#33508a"/>
+  <path d="M46 90 C46 94 42 96 40 94 C38 92 40 88 46 90 Z" fill="#dbeafe"/>
+  <path d="M58 94 C58 98 54 100 52 98 C50 96 52 92 58 94 Z" fill="#bcd2f2"/>
  </g>
 </svg>
 """

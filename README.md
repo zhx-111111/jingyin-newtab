@@ -3,13 +3,13 @@
   <h1>鲸饮 · 新标签页</h1>
   <p>给 Microsoft Edge 新标签页换上喜欢的壁纸，搭配玻璃时钟、搜索框和分组快捷方式。</p>
   <p>
-    <a href="https://github.com/zhx-111111/lanqi-newtab/releases/latest/download/Lanqi-Edge.zip"><strong>下载最新版扩展</strong></a> ·
+    <a href="https://github.com/zhx-111111/jingyin-newtab/releases/latest/download/Jingyin-Edge.zip"><strong>下载最新版扩展</strong></a> ·
     <a href="#本地安装">安装方法</a> ·
-    <a href="https://zhx-111111.github.io/lanqi-newtab/">产品介绍</a> ·
-    <a href="https://zhx-111111.github.io/lanqi-newtab/privacy/">隐私政策</a> ·
-    <a href="https://github.com/zhx-111111/lanqi-newtab/issues">问题反馈</a>
+    <a href="https://zhx-111111.github.io/jingyin-newtab/">产品介绍</a> ·
+    <a href="https://zhx-111111.github.io/jingyin-newtab/privacy/">隐私政策</a> ·
+    <a href="https://github.com/zhx-111111/jingyin-newtab/issues">问题反馈</a>
   </p>
-  <a href="https://zhx-111111.github.io/lanqi-newtab/#demo">
+  <a href="https://zhx-111111.github.io/jingyin-newtab/#demo">
     <img src="preview/motion.webp" width="864" alt="鲸饮演示，玻璃时钟逐位滚动、快捷方式收放与分组、搜索引擎切换和壁纸设置">
   </a>
 </div>
@@ -28,7 +28,7 @@
 
 ## 本地安装
 
-1. [下载 Lanqi-Edge.zip](https://github.com/zhx-111111/lanqi-newtab/releases/latest/download/Lanqi-Edge.zip)，解压到准备长期保留的文件夹。
+1. [下载 Jingyin-Edge.zip](https://github.com/zhx-111111/jingyin-newtab/releases/latest/download/Jingyin-Edge.zip)，解压到准备长期保留的文件夹。
 2. 在 Edge 地址栏打开 `edge://extensions/`，启用「开发人员模式」。
 3. 点击「加载解压缩的扩展」，选择解压后直接包含 `manifest.json` 的文件夹。
 4. 打开新标签页。如 Edge 提示确认更改，选择保留。要在启动时显示鲸饮，可在 Edge 启动设置中选择「打开新标签页」。
@@ -41,7 +41,7 @@
 
 跨设备同步由 `extension/sync.js` 实现：把配置序列化后按 6000 字符分片写入 `chrome.storage.sync`，用修订号（时间戳）做「最后写入优先」的冲突合并，并对写入做 400 ms 节流以避开每分钟写入配额。分片是为了绕开单项 8192 字符上限；总配额约 100 KB，超出时会在同步面板给出提示。同步只使用浏览器账号通道，因此 CSP 仍保持 `connect-src 'none'`。
 
-修改 `extension/manifest.json` 的版本并提交后，推送对应的版本标签（例如 `v1.1.0`）。[Release 工作流](.github/workflows/release.yml) 验证标签和清单版本，检查脚本及资源，将该提交中的 `extension/` 内容打包为 `Lanqi-Edge.zip` 并发布到 GitHub Releases。
+修改 `extension/manifest.json` 的版本并提交后，推送对应的版本标签（例如 `v1.1.0`）。[Release 工作流](.github/workflows/release.yml) 验证标签和清单版本，检查脚本及资源，将该提交中的 `extension/` 内容打包为 `Jingyin-Edge.zip` 并发布到 GitHub Releases。
 
 ## 许可
 

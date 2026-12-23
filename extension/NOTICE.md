@@ -1,4 +1,4 @@
-# 岚栖 · 新标签页
+# 鲸饮 · 新标签页
 
 Copyright (C) 2026 MarSeventh
 

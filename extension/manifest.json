@@ -4,10 +4,10 @@
   "version": "1.3.0",
   "description": "__MSG_extensionDescription__",
   "icons": {
-    "16": "assets/lanqi16.png",
-    "32": "assets/lanqi32.png",
-    "48": "assets/lanqi48.png",
-    "128": "assets/lanqi128.png"
+    "16": "assets/whale16.png",
+    "32": "assets/whale32.png",
+    "48": "assets/whale48.png",
+    "128": "assets/whale128.png"
   },
   "chrome_url_overrides": {
     "newtab": "index.html"

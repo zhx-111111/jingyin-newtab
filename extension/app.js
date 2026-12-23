@@ -1003,7 +1003,7 @@ function greetingPath(svgNS, d, cls) {
 
 async function playGreeting() {
   // 减少动效、或缺少路径数据时，直接显示常驻问候标签。
-  if (reducedMotion.matches || !window.LANQI_HELLO) {
+  if (reducedMotion.matches || !window.JINGYIN_HELLO) {
     greetingTag.hidden = false;
     requestAnimationFrame(() => greetingTag.classList.add('show'));
     return;
@@ -1021,12 +1021,12 @@ async function playGreeting() {
   mask.setAttribute('maskUnits', 'userSpaceOnUse');
   mask.setAttribute('x', '150'); mask.setAttribute('y', '180');
   mask.setAttribute('width', '700'); mask.setAttribute('height', '570');
-  const maskPath = greetingPath(SVGNS, window.LANQI_HELLO, 'gz-maskpath');
+  const maskPath = greetingPath(SVGNS, window.JINGYIN_HELLO, 'gz-maskpath');
   mask.append(maskPath);
   defs.append(mask);
 
   // 亮边（rim）在玻璃体下方，露出约 2px 的高光轮廓。
-  const rim = greetingPath(SVGNS, window.LANQI_HELLO, 'gz-rim');
+  const rim = greetingPath(SVGNS, window.JINGYIN_HELLO, 'gz-rim');
 
   // 折射体：与页面壁纸对齐的背景副本，经模糊/扭曲/增亮后透过笔画遮罩显示。
   const refract = document.createElementNS(SVGNS, 'filter');
@@ -1047,7 +1047,7 @@ async function playGreeting() {
   glassGroup.setAttribute('mask', 'url(#gz-glass-mask)');
 
   // 微弱白纱，给玻璃一点体积感。
-  const tint = greetingPath(SVGNS, window.LANQI_HELLO, 'gz-tint');
+  const tint = greetingPath(SVGNS, window.JINGYIN_HELLO, 'gz-tint');
 
   svg.append(defs, rim, glassGroup, tint);
   greetingStage.append(svg);

@@ -162,7 +162,7 @@ main {
   margin-bottom: clamp(28px, 4.7dvh, 60px);
 }
 @font-face {
-  font-family: "Lanqi Rounded";
+  font-family: "Jingyin Rounded";
   src: local("SF Pro Rounded"), local(".SF NS Rounded"),
     url("assets/fonts/nunito-latin-wght-normal.woff2") format("woff2");
   font-weight: 200 900;
@@ -172,7 +172,7 @@ main {
   display: flex;
   justify-content: center;
   align-items: center;
-  font: 590 var(--clock-size)/1.06 ui-rounded, "Lanqi Rounded", sans-serif;
+  font: 590 var(--clock-size)/1.06 ui-rounded, "Jingyin Rounded", sans-serif;
   font-variant-numeric: tabular-nums;
   font-synthesis: none;
   filter: drop-shadow(0 -.8px 0 #ffffff8c) drop-shadow(0 1px 1.5px #10204061);

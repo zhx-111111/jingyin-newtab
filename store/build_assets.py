@@ -31,7 +31,7 @@ def main():
     os.makedirs(STORE, exist_ok=True)
 
     # 1) 商店徽标 300x300（源 128，LANCZOS 放大）
-    logo = Image.open(os.path.join(EXT, "assets", "lanqi128.png")).convert("RGBA")
+    logo = Image.open(os.path.join(EXT, "assets", "whale128.png")).convert("RGBA")
     logo.resize((300, 300), Image.LANCZOS).save(os.path.join(STORE, "logo-300.png"))
 
     # 2) 宣传磁贴
@@ -56,7 +56,7 @@ def main():
         # 左侧放徽标
         ls = int(h * 0.40)
         lx, ly = int(w * 0.06), (h - ls) // 2
-        logo_big = Image.open(os.path.join(EXT, "assets", "lanqi128.png")).convert("RGBA")
+        logo_big = Image.open(os.path.join(EXT, "assets", "whale128.png")).convert("RGBA")
         logo_r = logo_big.resize((ls, ls), Image.LANCZOS)
         canvas.paste(logo_r, (lx, ly), logo_r)
         tx = lx + ls + int(w * 0.035)
@@ -75,9 +75,9 @@ def main():
         canvas.convert("RGB").save(os.path.join(STORE, out))
 
     make_tile((440, 280), "promo-small-440x280.png",
-              "岚栖 · 新标签页", "时钟 · 天气 · 分组快捷方式")
+              "鲸饮 · 新标签页", "时钟 · 天气 · 分组快捷方式")
     make_tile((1400, 560), "promo-large-1400x560.png",
-              "岚栖 · 新标签页", "可换壁纸 · 跨设备同步 · 深浅色外观")
+              "鲸饮 · 新标签页", "可换壁纸 · 跨设备同步 · 深浅色外观")
 
     print("物料已生成到", STORE)
 

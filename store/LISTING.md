@@ -98,12 +98,12 @@
 | 物料 | 文件 | 规格 | 必需 |
 | --- | --- | --- | --- |
 | 商店徽标 | `store/logo-300.png` | 300×300，1:1 | 必需 |
-| 截图 1 | `store/screenshots/01-浅色主界面.jpg` | 1280×800 | 可选（最多 6 张） |
-| 截图 2 | `store/screenshots/02-深色银河.jpg` | 1280×800 | 可选 |
-| 截图 3 | `store/screenshots/03-搜索引擎切换.jpg` | 1280×800 | 可选 |
-| 截图 4 | `store/screenshots/04-设置面板.jpg` | 1280×800 | 可选 |
-| 截图 5 | `store/screenshots/05-壁纸选择.jpg` | 1280×800 | 可选 |
-| 截图 6 | `store/screenshots/06-分类快捷方式.jpg` | 1280×800 | 可选 |
+| 截图 1 | `store/screenshots/01-浅色主界面.png` | 1280×800 | 可选（最多 6 张） |
+| 截图 2 | `store/screenshots/02-深色银河.png` | 1280×800 | 可选 |
+| 截图 3 | `store/screenshots/03-搜索引擎切换.png` | 1280×800 | 可选 |
+| 截图 4 | `store/screenshots/04-设置面板.png` | 1280×800 | 可选 |
+| 截图 5 | `store/screenshots/05-壁纸选择.png` | 1280×800 | 可选 |
+| 截图 6 | `store/screenshots/06-分类快捷方式.png` | 1280×800 | 可选 |
 | 小宣传磁贴 | `store/promo-small-440x280.png` | 440×280 | 可选 |
 | 大宣传磁贴 | `store/promo-large-1400x560.png` | 1400×560 | 可选 |
 

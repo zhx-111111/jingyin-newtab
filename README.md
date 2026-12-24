@@ -35,6 +35,14 @@
 
 更新时用新版 ZIP 内的文件覆盖原目录，再在扩展管理页点击「重新加载」。移除扩展可能会清除本地设置。
 
+## 扩展被「保护浏览器设置」停用是怎么回事
+
+如果扩展是被「旁加载」（把商店 CRX 或解包目录直接放进浏览器，而不是通过受信任渠道安装），Edge 会把它判为外部未受信任扩展，以 `DISABLE_EXTERNAL_EXTENSION` 为由停用，界面提示「已关闭此扩展以保护浏览器设置」；在扩展页点开启后仍会被重置。可被放行的受信任安装渠道有：
+
+- **从 Edge 外接程序商店安装**（普通设备的默认方式）：登录账号后在商店点 Get，扩展自带 `key`，ID 固定为 `bknjmnhdkmnemolnbnhficjbmlenlaln`，属于商店可信来源，不会被该机制停用。
+- **企业策略强制安装**：在 Linux 上把 `deploy/edge-managed-policy.json` 放到 `/etc/opt/edge/policies/managed/`（或运行 `deploy/register-policy-linux.sh`），策略安装的扩展持久保留、不可被停用，由 Edge 按商店更新地址拉取。
+- **开发人员模式解包加载**：仅用于本机调试，重启后需要保留启动参数；正式使用请走商店或策略渠道。
+
 ## 开发与发布
 
 项目使用 Manifest V3 和原生 HTML、CSS、JavaScript。开发时直接加载 `extension/`，无需构建或安装运行依赖。

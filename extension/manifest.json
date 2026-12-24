@@ -12,9 +12,12 @@
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'none'; img-src 'self' blob: data:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; base-uri 'none'"
   },
-  "default_locale": "zh_CN"
+  "default_locale": "zh_CN",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl4kAXt+N7S4fV+4MCvgF4zgHj9/PRzJgHJbev6bOy+96dQNrgH6gPvjAR53eatAPzVBWiAx4/paGnhKD4wt2UW6WxMISIy1LMxnWddukgwavGEFxxbNcBIrX0e4FL+eoBYCtDm73zXnaQG3owaNKNR+/b13tbByRmp8PjUwQSWp9UEOMTc4v8oaZ4rlUcMQj4mdlPEgbsEhO0wX80nWDZ8y/NbGHtSG/ZpZ0+bFa8lN5aeGkRXi1la0ohb861bt3CCHVKUeWDHSEq6pK+87lwAbkDkqyr8/ATKBxW3wvDgXN3Srr2QsOqNQfltUcB40UQ2DdSqTzwAFXqMJLNLwDuQIDAQAB"
 }
